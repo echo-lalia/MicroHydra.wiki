@@ -1,9 +1,11 @@
 ## Library overview
 
-This program includes 3 libraries that can help you quickly get a new app up and running.
+This program includes a few libraries that can help you quickly get a new app up and running. Your apps are free to import and utilize any libraries not listed here, but this is what comes with MicroHydra itself.
 
 
 ***
+
+<br /><br /><br />
 
 
 ### keyboard.py
@@ -21,9 +23,17 @@ Take a look at the keymaps at the top of lib/keyboard.py if you want to see all 
 
 ***
 
+<br /><br /><br />
 
-### st7789.py
-This display driver comes from [here](https://github.com/russhughes/st7789py_mpy). This repository has examples and utilities for converting images and fonts into python files, which can be read by the driver. 
+
+### st7789py.py
+This display driver comes from [here](https://github.com/russhughes/st7789py_mpy), and is the main LCD driver used by the launcher. The linked repository also has examples and utilities for converting images and fonts into python files, which can be read by the driver. 
+
+<br />
+
+**IMPORTANT NOTE:** The st7789py driver is not optimal for displaying moving graphics. It is written in MicroPython, for MicroPython, and has been chosen to make MicroHydra easy to use on any version on MicroPython. However, if you want to develop an app with high-quality moving graphics (for example, a game) you might be better off choosing a faster driver such as [s3lcd](https://github.com/russhughes/s3lcd), which is written in C specifically for the ESP32-S3, and is capable of much faster graphical updates. [Here](https://github.com/foopod/M5Stack-Cardputer---Display-Driver-Tests) is a comparison between the two for those who are curious.
+
+<br />
 
 In the context of MicroHydra on the Cardputer, you can use the driver like this:   
 ```
@@ -61,12 +71,18 @@ Check out the st7789py.py for more details on all of its features.
 
 ***
 
+<br /><br /><br />
+
+
 
 ### beeper.py
-beeper.py is a work-in-progress library for quickly playing ui beeps. It works by using a static, pre-generated sin wave, along with memoryview objects, to quickly generate your requested frequencies with little ram usage. 
+beeper.py is a work in progress module for playing simple UI beeps. 
 
-Unfortunately, the current implementation is somewhat broken. I think the issue may be caused by the fact that the library is using 8-bit numbers, but the sound driver expects 16-bit numbers. I'm not certain about that though.   
-For the time being, beeper.py DOES work, and it does seem to be nice and fast, but it also generates some weird glitchy/staticy sounds, and the resulting "notes" are out of tune. 
+I recently rewrote the entire thing to use square waves instead of sin waves for simplicity (not to mention a retro vibe that I'm personally a big fan of). The new version can play multiple tones together as a chord, and no longer experiences weird issues with static-y popping sounds. However, it does use a slightly different API, and will therefore **require any apps that used the old version to be updated for the new one.** (The old version will be placed in the misc folder for your reference and convenience).
+
+The current version is causing some issues with memory-fragmentation, and it seems to be caused by the static dictionary used to translate notes to frequencies. Therefore, this module will probably need to undergo some further changes. I will be trying to avoid further changing the API when I make these changes. 
+
+
 
 To use it: 
 
@@ -79,7 +95,10 @@ from lib import beeper
 beep = beeper.Beeper()
 
 beep.play(
-    notes='C4 D4 D4', # a string containing notes to play, from C3 to D6 or '-' for a pause, separated by spaces.
-    length_seconds=0.12, # how long to play each note
-    volume=2) # an integer from 0-10 representing the volume of the playback. Default is 2, 0 is almost inaudible, 10 is very loud.
+    notes=('C4',('D4','D4')), # a tuple of strings containing notes to play. a nested tuple can be used to play multiple notes together.
+    time_ms=120, # how long to play each note
+    volume=4) # an integer from 0-10 representing the volume of the playback. Default is 2, 0 is almost inaudible, 10 is loud.
 ```
+
+<br /><br /><br />
+
