@@ -20,6 +20,10 @@ pressed_keys = kb.get_pressed_keys() # return the currently pressed keys in a li
 And that's it! It even automatically applies the 'shift' and 'fn' keys for you, so it's very quick and easy to work with.   
 Take a look at the keymaps at the top of lib/keyboard.py if you want to see all the possible key values. 
 
+<br />
+
+*One more note on the keyboard library; I named the key on the top of the device "GO" instead of "G0" because I thought it was cute. Now that people are actually using my library I'm feeling a little silly for this choice, as I worry it might confuse some developers. That said, I also don't want to change it because it would be a breaking change, and it doesn't really harm anyone otherwise. So, figure I'll just make a note here to help prevent confusion instead.*
+
 
 ***
 
