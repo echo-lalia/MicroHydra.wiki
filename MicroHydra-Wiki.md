@@ -2,6 +2,10 @@
 
 This program includes a few libraries that can help you quickly get a new app up and running. Your apps are free to import and utilize any libraries not listed here, but this is what comes with MicroHydra itself.
 
+<br />
+
+*For any developers using MicroPython but not MicroHydra, feel free to take the files from /lib/ and use them for your own purposes.*
+
 
 ***
 
