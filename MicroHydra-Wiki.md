@@ -132,9 +132,9 @@ Check out the st7789py.py for more details on all of its features.
 ### beeper.py
 beeper.py is a work in progress module for playing simple UI beeps. 
 
-I recently rewrote the entire thing to use square waves instead of sin waves for simplicity (not to mention a retro vibe that I'm personally a big fan of). The new version can play multiple tones together as a chord, and no longer experiences weird issues with static-y popping sounds. However, it does use a slightly different API, and will therefore **require any apps that used the old version to be updated for the new one.** (The old version will be placed in the misc folder for your reference and convenience).
+I recently rewrote the entire thing to use square waves instead of sin waves for simplicity (not to mention a retro vibe that I'm personally a big fan of). The new version can play multiple tones together as a chord, and no longer experiences weird issues with static-y popping sounds. However, it does use a slightly different API, and will therefore **require any apps that used the old version to be updated for the new one.** (The old version is in the misc folder for your reference and convenience).
 
-The current version is causing some issues with memory-fragmentation, and it seems to be caused by the static dictionary used to translate notes to frequencies. Therefore, this module will probably need to undergo some further changes. I will be trying to avoid further changing the API when I make these changes. 
+The current version is causing some issues with memory-fragmentation, and it seems to be caused by the static dictionary used to translate notes to frequencies. And while it does seem to be fairly fast, this version is "blocking", and so it's not perfectly suitable for every situation. Therefore, this module will probably need to undergo some further changes. I will be trying to avoid further changing the API when I make these changes. 
 
 
 
