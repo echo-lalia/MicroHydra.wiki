@@ -50,7 +50,7 @@ red, green, blue = config.rgb_colors
 Apps can also easily create and use their own config files using the [json](https://docs.micropython.org/en/latest/library/json.html) module.   
 
 Here's an example of reading from the main config using json:
-```
+``` Python
 import json
 
 with open("config.json", "r") as conf:
@@ -71,7 +71,7 @@ For your reference, here's the block of code from the launcher (copied from v0.6
 
 This code tries to unpack the values from config.json into variables, and if it encounters any issues, simply uses default values and saves a config.json with those values
 
-```
+``` Python
 #load config
 try:
     with open("config.json", "r") as conf:
