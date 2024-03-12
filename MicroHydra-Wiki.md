@@ -17,12 +17,28 @@ This library makes it easy to get button inputs from the keyboard matrix on the 
 ```from lib import keyboard```
 
 Then, you can access the pressed keys like this:
-```
+``` Python
 kb = keyboard.KeyBoard() # init the object controlling our keyboard
-pressed_keys = kb.get_pressed_keys() # return the currently pressed keys in a list
+
+# return a list of keys that are newly pressed (not keys that were already pressed)
+keys = kb.get_new_keys()
+
+# if you would also like to check for a specific key being held (for example, checking for key combinations), 
+# you can do something like this:
+if "CTL" in kb.key_state:
+    print("Control!")
 ```   
+
+If you'd like to process key presses manually, you can also just use something like this:
+``` Python
+# get a list of keys that are currently pressed down
+pressed_keys = kb.get_pressed_keys()
+```
+
 And that's it! It even automatically applies the 'shift' and 'fn' keys for you, so it's very quick and easy to work with.   
 Take a look at the keymaps at the top of lib/keyboard.py if you want to see all the possible key values. 
+
+<br />
 
 <br />
 
@@ -43,7 +59,7 @@ This module is working well as far as I can tell, but it's still a work-in-progr
 
 Here's a quick example of it's usage:
 
-```
+``` Python
 from lib import st7789fbuf
 from machine import Pin, SPI
 from font import vga2_16x32 as font
@@ -90,12 +106,12 @@ The st7789py driver is easy to use and contains some useful tools such as hardwa
 <br />
 
 In the context of MicroHydra on the Cardputer, you can use the driver like this:   
-```
+``` Python
 from lib import st7789py as st7789
 from machine import Pin, SPI
 ```   
 
-```
+``` Python
 #define static vars for our display settings
 display_width = const(240)
 display_height = const(135)
@@ -140,11 +156,11 @@ The current version is causing some issues with memory-fragmentation, and it see
 
 To use it: 
 
-```
+``` Python
 from lib import beeper
 ```   
 
-```
+``` Python
 #init the beeper!
 beep = beeper.Beeper()
 
