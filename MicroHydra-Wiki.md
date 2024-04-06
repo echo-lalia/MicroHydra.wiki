@@ -138,33 +138,3 @@ tft.fill(st7789.color565(0,0,0))
 And there are a bunch more methods in the ST7789 class that you can use for drawing text, images polygons, and for scrolling the display.   
 Check out the st7789py.py for more details on all of its features.
 
-
-***
-
-<br /><br /><br />
-
-### beeper.py
-beeper.py is a module for playing simple UI beeps.
-
-This module is very imperfect. It is somewhat limited in its use, and it uses more memory than what is probably needed. However, it *is* simple to use, and it thankfully does work decent for short UI tones.
-
-
-
-To use it: 
-
-``` Python
-from lib import beeper
-```   
-
-``` Python
-#init the beeper!
-beep = beeper.Beeper()
-
-beep.play(
-    notes=('C4',('D4','D4')), # a tuple of strings containing notes to play. a nested tuple can be used to play multiple notes together.
-    time_ms=120, # how long to play each note
-    volume=4) # an integer from 0-10 representing the volume of the playback. Default is 2, 0 is almost inaudible, 10 is loud.
-```
-
-<br /><br /><br />
-
