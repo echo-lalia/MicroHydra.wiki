@@ -6,7 +6,7 @@ For any developers using MicroPython but not MicroHydra, feel free to take the f
 *(Of course, just make sure you respect that file's license.)*
 
 ----
-### Accessing the hardware
+## Accessing the hardware
 * [Display](https://github.com/echo-lalia/Cardputer-MicroHydra/wiki/Display)
 * [Keyboard](https://github.com/echo-lalia/Cardputer-MicroHydra/wiki/Keyboard)
 * [Playing Sound](https://github.com/echo-lalia/Cardputer-MicroHydra/wiki/Playing-Sound)
@@ -15,6 +15,11 @@ For any developers using MicroPython but not MicroHydra, feel free to take the f
 
 ### [Config](https://github.com/echo-lalia/Cardputer-MicroHydra/wiki/Accessing-config-files)
 *To learn how to access (or create) configuration, using JSON, or the built-in mhconfig module.*
+
+----
+
+### [HydraMenu](https://github.com/echo-lalia/Cardputer-MicroHydra/wiki/HydraMenu)
+*For easily creating menu screens.*
 
 ----
 
